@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Agrinho - Mito ou Verdade</title>
+    <style>
+        /* Configuração global e reset básico */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: #e0f0ff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        main h2 {
+            font-size: 1.6rem;
+            color: #495057;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Novo contêiner Grid para suportar vários cartões responsivos */
+        .conteiner-cartoes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1100px;
+            justify-items: center;
+        }
+
+        /* Configuração do tamanho do cartão (Responsivo) */
+        .cartao {
+            background-color: transparent;
+            width: 100%;
+            max-width: 320px;
+            height: 440px;
+            perspective: 1000px; /* Cria o efeito 3D */
+        }
+
+        /* Container que vai girar */
+        .cartao-interno {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        /* Efeito de girar ao passar o mouse ou focar */
+        .cartao:hover .cartao-interno,
+        .cartao:focus-within .cartao-interno {
+            transform: rotateY(180deg);
+        }
+
+        /* Posicionamento da frente e do verso */
+        .cartao-frente, .cartao-verso {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Esconde o lado inverso */
+            backface-visibility: hidden;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            box-sizing: border-box;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: box-shadow 0.3s;
+        }
+
+        .cartao:hover .cartao-frente,
+        .cartao:hover .cartao-verso {
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        /* Estilização das imagens */
+        .cartao-imagem {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* Configuração específica do verso (já começa virado) */
+        .cartao-verso {
+            background-color: #f8fafc;
+            transform: rotateY(180deg);
+        }
+
+        /* Texto interno dos cartões */
+        .cartao p {
+            margin: 15px 0 0 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #64748b;
+        }
+
+        .cartao-frente p {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* Selo de destaque para o verso */
+        .selo-mito {
+            background-color: #ef4444;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Rodapé permanente embaixo */
+        footer {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: auto;
+        }
+
+        footer p {
+            margin: 0;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+    </style></head><body>
+    <header>
+        <h1>Mito vs Verdade</h1>
+        <nav>
+            <a href="#">Desvendando Mitos Históricos</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Descubra a verdade passando o mouse (ou tocando no cartão)</h2> 
+        
+        <div class="conteiner-cartoes">
+            
+            <article class="cartao" tabindex="0"> 
+                <div class="cartao-interno"> 
+                    <div class="cartao-frente"> 
+                        <img src="https://c.files.bbci.co.uk/50F2/production/_108622702_surgeonsphoto.jpg" alt="Foto antiga em preto e branco do suposto Monstro do Lago Ness" class="cartao-imagem"> 
+                        <p>Uma foto famosa em preto e branco parou o mundo ao "provar" que um monstro gigante, parecido com um dinossauro pescoçudo, vivia em um lago na Escócia!</p> 
+                    </div> 
+                    <div class="cartao-verso"> 
+                        <span class="selo-mito">É Mito!</span>
+                        <img src="https://c.files.bbci.co.uk/50F2/production/_108622702_surgeonsphoto.jpg" alt="Revelação de que o monstro era de brinquedo" class="cartao-imagem"> 
+                        <p>Anos depois, os criadores confessaram: o "monstro" era só um submarino de brinquedo com argila moldada no topo! A foto foi tirada bem de perto para enganar todo mundo.</p> 
+                    </div> 
+                </div> 
+            </article>
+
+            </div> 
+    </main> 
+
+    <footer> 
+        <p>Projeto feito com carinho por Yasmin</p> 
+    </footer> 
+</body></html>
